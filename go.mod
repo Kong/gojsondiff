@@ -1,9 +1,9 @@
 module github.com/Kong/gojsondiff
 
-go 1.17
+go 1.26.0
 
 require (
-	github.com/Kong/go-diff v1.2.2
+	github.com/Kong/go-diff v1.2.3
 	github.com/adrg/strutil v0.2.3
 	github.com/onsi/ginkgo v1.1.1-0.20150303023352-38caab951a9f
 	github.com/onsi/gomega v0.0.0-20150401040250-4dfabf7db2e4
@@ -16,5 +16,5 @@ require (
 	github.com/k0kubun/colorstring v0.0.0-20150214042306-9440f1994b88 // indirect
 	github.com/mattn/go-colorable v0.0.6 // indirect
 	github.com/mattn/go-isatty v0.0.0-20160806122752-66b8e73f3f5c // indirect
-	golang.org/x/sys v0.0.0-20160717071931-a646d33e2ee3 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )
