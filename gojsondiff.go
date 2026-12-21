@@ -386,23 +386,7 @@ func deltasSimilarity(deltas []Delta) (similarity float64) {
 }
 
 func stringSimilarity(left, right string) (similarity float64) {
-	matchingLength := float64(
-		lcs.New(
-			stringToInterfaceSlice(left),
-			stringToInterfaceSlice(right),
-		).Length(),
-	)
-	similarity =
-		(matchingLength / float64(len(left))) * (matchingLength / float64(len(right)))
 	return strutil.Similarity(left, right, metrics.NewLevenshtein())
-}
-
-func stringToInterfaceSlice(str string) []interface{} {
-	s := make([]interface{}, len(str))
-	for i, v := range str {
-		s[i] = v
-	}
-	return s
 }
 
 func sortedKeys(m map[string]interface{}) (keys []string) {

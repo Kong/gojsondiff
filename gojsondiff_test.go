@@ -8,6 +8,8 @@ import (
 	. "github.com/Kong/gojsondiff/tests"
 
 	"io/ioutil"
+	"runtime"
+	"strings"
 )
 
 var _ = Describe("Gojsondiff", func() {
@@ -133,6 +135,23 @@ var _ = Describe("Gojsondiff", func() {
 					diffStr, err := differ.Compare(aStr, bStr)
 					Expect(err).To(BeNil())
 					Expect(diffStr).To(Equal(diffObj))
+				})
+			})
+
+			Context("A long string inside an array is modified", func() {
+				It("Does not allocate memory quadratic in the string length", func() {
+					source := strings.Repeat("x", 8000)
+					a := []byte(`{"access": ["` + source + `a"]}`)
+					b := []byte(`{"access": ["` + source + `b"]}`)
+
+					var before, after runtime.MemStats
+					runtime.ReadMemStats(&before)
+					diff, err := New().Compare(a, b)
+					runtime.ReadMemStats(&after)
+
+					Expect(err).To(BeNil())
+					Expect(diff.Modified()).To(BeTrue())
+					Expect(after.TotalAlloc - before.TotalAlloc).To(BeNumerically("<", 10<<20))
 				})
 			})
 		})
